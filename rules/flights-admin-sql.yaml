@@ -1,0 +1,32 @@
+name: flights-admin-sql-injection-attempts
+
+type: any
+
+index: logstash-flights-admin-${ENVIRONMENT}-%Y.%m.%d*
+use_strftime_index: true
+
+filter:
+- query:
+    query_string:
+      query: >-
+        message:("union select" OR "union all select" OR "union%20select" OR "union%20all%20select")
+        OR (message:select AND message:(information_schema OR group_concat))
+
+run_every:
+  minutes: 15
+
+query_delay:
+  minutes: 2
+
+realert:
+  minutes: 14
+
+alert:
+- slack
+alert_text: "SQL injection pattern detected (showing 1 example; more may be suppressed):\n{0}"
+alert_text_type: alert_text_only
+alert_text_args: ["message"]
+slack_webhook_url: "${SLACK_WEBHOOK}"
+slack_username_override: "elastalert"
+slack_channel_override: "#elk-${ENVIRONMENT}"
+slack_emoji_override: ":robot_face:"

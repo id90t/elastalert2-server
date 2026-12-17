@@ -16,7 +16,10 @@ attach_related: true
 filter:
 - query:
     query_string:
-      query: "message: error AND NOT message: 401 AND NOT message: 400  AND NOT message: 404 AND NOT message: CODE_NOT_FOUND AND NOT message: CODE_EXPIRED AND NOT message: undefined"
+      query: "message: error AND NOT message: 401 AND NOT message: 400 AND NOT message: 404 AND NOT message: CODE_NOT_FOUND AND NOT message: CODE_EXPIRED AND NOT message: undefined"
+- query:
+    query_string:
+      query: 'NOT message: "/api/v1/mms_listing_verification"'
 
 run_every:
   minutes: 15

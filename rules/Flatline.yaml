@@ -7,7 +7,7 @@ type: flatline
 
 # (Required)
 # Index to search, wildcard supported
-index: logstash-webapp-${ENVIRONMENT}-%Y.%m.%d*
+index: logstash-webapp-api-${ENVIRONMENT}-%Y.%m.%d*
 
 use_strftime_index: true
 use_count_query: true
