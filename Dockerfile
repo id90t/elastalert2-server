@@ -22,6 +22,8 @@ COPY config/config.json config/config.json
 COPY config/elastalert.yaml /opt/elastalert/config.yaml
 COPY config/config-test.yaml /opt/elastalert/config-test.yaml
 COPY rules /opt/elastalert/rules/
+COPY scripts/sqli_source_ip.py /opt/elastalert/scripts/sqli_source_ip.py
+RUN chmod +x /opt/elastalert/scripts/sqli_source_ip.py
 
 RUN sed -i 's@${ELASTIC_PASSWORD}@'"$ELASTIC_PASSWORD"'@g' '/opt/elastalert/config.yaml'
 RUN sed -i 's@${ENVIRONMENT}@'"$ENVIRONMENT"'@g' '/opt/elastalert/config.yaml'

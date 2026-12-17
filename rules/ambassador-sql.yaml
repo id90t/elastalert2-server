@@ -35,6 +35,7 @@ realert:
 
 alert:
 - slack
+- command
 alert_text: "SQL injection pattern detected: {0} matching events in the last 15 minutes. Check Kibana (logstash-ambassador-*) for details."
 alert_text_type: alert_text_only
 alert_text_args: ["num_hits"]
@@ -42,5 +43,4 @@ slack_webhook_url: "${SLACK_WEBHOOK_SQL}"
 slack_username_override: "elastalert"
 slack_channel_override: "#elastalert-sql"
 slack_emoji_override: ":robot_face:"
-- command
 command: ["/opt/elastalert/scripts/sqli_source_ip.py", "logstash-ambassador-*"]
