@@ -20,10 +20,13 @@ ENV SLACK_WEBHOOK_SQL $SLACK_WEBHOOK_SQL
 
 COPY config/config.json config/config.json
 COPY config/elastalert.yaml /opt/elastalert/config.yaml
+COPY config/config-test.yaml /opt/elastalert/config-test.yaml
 COPY rules /opt/elastalert/rules/
 
 RUN sed -i 's@${ELASTIC_PASSWORD}@'"$ELASTIC_PASSWORD"'@g' '/opt/elastalert/config.yaml'
 RUN sed -i 's@${ENVIRONMENT}@'"$ENVIRONMENT"'@g' '/opt/elastalert/config.yaml'
+RUN sed -i 's@${ELASTIC_PASSWORD}@'"$ELASTIC_PASSWORD"'@g' '/opt/elastalert/config-test.yaml'
+RUN sed -i 's@${ENVIRONMENT}@'"$ENVIRONMENT"'@g' '/opt/elastalert/config-test.yaml'
 RUN sed -i 's@${ELASTIC_PASSWORD}@'"$ELASTIC_PASSWORD"'@g' 'config/config.json'
 RUN sed -i 's@${SLACK_WEBHOOK}@'"$SLACK_WEBHOOK"'@g' /opt/elastalert/rules/*
 RUN sed -i 's@${SLACK_WEBHOOK_DRIFT}@'"$SLACK_WEBHOOK_DRIFT"'@g' /opt/elastalert/rules/*
