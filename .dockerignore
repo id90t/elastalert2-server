@@ -8,7 +8,7 @@
 !rule_templates/
 !config/config.json
 !config/elastalert.yaml
-!config/elastalert-test.yaml
+!config/config-test.yaml
 !rules
 !tsconfig.json
 !tsoa.json
