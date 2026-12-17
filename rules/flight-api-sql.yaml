@@ -1,10 +1,20 @@
 name: flight-api-sql-injection-attempts
 
-type: any
+type: frequency
 
 index: logstash-flight-api-${ENVIRONMENT}-%Y.%m.%d*
 use_strftime_index: true
 
+# Count matches only: at most one alert per run, however many events
+use_count_query: true
+num_events: 1
+
+# Each run counts exactly the last 15 minutes
+timeframe:
+  minutes: 15
+scan_entire_timeframe: true
+
+# CHANGE: the search to alert on
 filter:
 - query:
     query_string:
@@ -15,18 +25,20 @@ filter:
 run_every:
   minutes: 15
 
+# Give late-arriving logs time to be indexed
 query_delay:
   minutes: 2
 
+# Slightly shorter than run_every so the next run is never silenced
 realert:
   minutes: 14
 
 alert:
 - slack
-alert_text: "SQL injection pattern detected (showing 1 example; more may be suppressed):\n{0}"
+alert_text: "SQL injection pattern detected: {0} matching events in the last 15 minutes. Check Kibana (logstash-flight-api-*) for details."
 alert_text_type: alert_text_only
-alert_text_args: ["message"]
+alert_text_args: ["num_hits"]
 slack_webhook_url: "${SLACK_WEBHOOK_SQL}"
 slack_username_override: "elastalert"
-slack_channel_override: "#elk-${ENVIRONMENT}"
+slack_channel_override: "#elastalert-sql"
 slack_emoji_override: ":robot_face:"
