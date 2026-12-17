@@ -26,7 +26,7 @@ alert:
 alert_text: "SQL injection pattern detected (showing 1 example; more may be suppressed):\n{0}"
 alert_text_type: alert_text_only
 alert_text_args: ["message"]
-slack_webhook_url: "${SLACK_WEBHOOK}"
+slack_webhook_url: "${SLACK_WEBHOOK_SQL}"
 slack_username_override: "elastalert"
 slack_channel_override: "#elk-${ENVIRONMENT}"
 slack_emoji_override: ":robot_face:"
