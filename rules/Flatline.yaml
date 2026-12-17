@@ -13,7 +13,7 @@ use_strftime_index: true
 use_count_query: true
 
 # (Required, frequency specific)
-threshold: 5000
+threshold: 1000
 
 # (Required, frequency specific)
 # num_events must occur within this amount of time to trigger an alert

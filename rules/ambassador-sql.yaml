@@ -42,3 +42,5 @@ slack_webhook_url: "${SLACK_WEBHOOK_SQL}"
 slack_username_override: "elastalert"
 slack_channel_override: "#elastalert-sql"
 slack_emoji_override: ":robot_face:"
+- command
+command: ["/opt/elastalert/scripts/sqli_source_ip.py", "logstash-ambassador-*"]
